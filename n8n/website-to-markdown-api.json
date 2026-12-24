@@ -1,0 +1,105 @@
+{
+  "name": "Website to Markdown API",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c084913d-4708-5953-ad96-7e3207d5c59f",
+      "name": "Run by hand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2fff701-498c-5627-b371-1e6d7f230312",
+              "name": "url",
+              "value": "https://www.gov.uk/income-tax-rates",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e7753f2c-d20f-56e0-9ea8-61c67674e390",
+      "name": "Page address",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://website-to-markdown-clean-text-for-llm-rag.p.rapidapi.com/page",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.url }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "website-to-markdown-clean-text-for-llm-rag.p.rapidapi.com"
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "807e56b8-da3e-521d-878e-43de9c72b31a",
+      "name": "Website to Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run by hand": {
+      "main": [
+        [
+          {
+            "node": "Page address",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page address": {
+      "main": [
+        [
+          {
+            "node": "Website to Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
